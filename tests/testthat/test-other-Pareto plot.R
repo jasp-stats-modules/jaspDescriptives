@@ -1,12 +1,12 @@
-context("Library: Pareto plot")
+context("Other: Pareto plot")
 
 # This test file was auto-generated from a JASP example file.
-# The JASP file is stored in tests/testthat/jaspfiles/library/.
+# The JASP file is stored in tests/testthat/jaspfiles/other/.
 
 test_that("Descriptives (analysis 1) results match", {
 
   # Run the R syntax of analysis 1 of the JASP example file on the data of the file
-  jaspFile <- testthat::test_path("jaspfiles", "library", "Pareto plot.jasp")
+  jaspFile <- testthat::test_path("jaspfiles", "other", "Pareto plot.jasp")
   set.seed(1)
   results <- jaspTools::runAnalysisSyntax(jaspFile = jaspFile, jaspDescriptives::Descriptives(
           data = NULL,
@@ -24,16 +24,16 @@ test_that("Descriptives (analysis 1) results match", {
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
   jaspTools::expect_equal_plots(testPlot, "analysis-1_figure-1_complaint")
 
-  table <- results[["results"]][["stats"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(0, 9, "Complaint"))
+  snapshotTableNode <- results[["results"]][["stats"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-1-stats")
 
 })
 
 test_that("Descriptives (analysis 2) results match", {
 
   # Run the R syntax of analysis 2 of the JASP example file on the data of the file
-  jaspFile <- testthat::test_path("jaspfiles", "library", "Pareto plot.jasp")
+  jaspFile <- testthat::test_path("jaspfiles", "other", "Pareto plot.jasp")
   set.seed(1)
   results <- jaspTools::runAnalysisSyntax(jaspFile = jaspFile, jaspDescriptives::Descriptives(
           data = NULL,
@@ -52,9 +52,9 @@ test_that("Descriptives (analysis 2) results match", {
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
   jaspTools::expect_equal_plots(testPlot, "analysis-2_figure-1_complaint")
 
-  table <- results[["results"]][["stats"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(0, 9, "Complaint"))
+  snapshotTableNode <- results[["results"]][["stats"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-2-stats")
 
 })
 
